@@ -915,7 +915,7 @@ window.WEDDING = {
   },
 
   // Drop an MP3 with this name into the music folder. No file = no button.
-  music: ""
+  music: "music/shehnai.mp3"
 };
 </script>
 <script>
@@ -1191,6 +1191,13 @@ window.WEDDING = {
   }
   const play = () => { if (audio) audio.play().catch(() => {}); };
   musicBtn.addEventListener("click", () => { if (audio) audio.paused ? play() : audio.pause(); });
+  // quiet while the guest is in another app, and back when they return
+  let hushed = false;
+  document.addEventListener("visibilitychange", () => {
+    if (!audio) return;
+    if (document.hidden) { hushed = !audio.paused; audio.pause(); }
+    else if (hushed) { hushed = false; play(); }
+  });
 
   /* ---------- smooth scroll and gate ---------- */
   history.scrollRestoration = "manual";
