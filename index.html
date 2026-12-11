@@ -359,8 +359,27 @@ section { --emboss: url("data:image/webp;base64,UklGRpBwAABXRUJQVlA4WAoAAAAQAAAA
 .countdown b { display: block; font: 400 3rem var(--bn); color: var(--gold-light); }
 .countdown span { font-size: .85rem; }
 .venue { position: relative; margin-top: 50px; }
-.venue .lagna { font-size: 1.3rem; color: var(--gold-light); }
-.venue h3 { margin-top: 24px; font: 400 2.8rem var(--bn-display); color: var(--gold-light); }
+/* the whole card opens the map */
+.map-card { display: block; width: min(400px, 100%); margin: 0 auto; overflow: hidden; border-radius: 22px; text-decoration: none; color: var(--ink); background: #fffbf0; border: 3px solid var(--gold); box-shadow: 0 0 0 6px var(--maroon), 0 0 0 8px var(--gold), 0 22px 46px rgba(0, 0, 0, .55); transition: transform .25s, box-shadow .25s; -webkit-tap-highlight-color: transparent; }
+.map-card:hover { transform: translateY(-6px) scale(1.015); }
+.map-card:active { transform: scale(.97); }
+.map-card:focus-visible { outline: 3px solid #fff; outline-offset: 10px; }
+.map-art { display: block; width: 100%; height: auto; border-bottom: 3px solid var(--gold); }
+.map-route { animation: route 1s linear infinite; }
+@keyframes route { to { stroke-dashoffset: -11; } }
+.map-pin { animation: pin 1.6s infinite; }
+@keyframes pin { 0%, 100% { transform: none; animation-timing-function: cubic-bezier(.2, .6, .4, 1); } 40% { transform: translateY(-8px); animation-timing-function: cubic-bezier(.6, 0, .8, .4); } 72% { transform: scale(1.08, .9); } }
+.map-ring { animation: map-ring 1.6s ease-out infinite; opacity: 0; }
+.map-ring + .map-ring { animation-delay: .25s; }
+@keyframes map-ring { 0% { transform: scale(.2, .08); opacity: .9; } 80%, 100% { transform: scale(1.2, .5); opacity: 0; } }
+.map-text { display: block; padding: 16px 18px 24px; }
+.map-text strong { display: block; font: 400 2.2rem/1.4 var(--bn-display); color: var(--sindoor); }
+.map-text > .en { display: block; line-height: 1.4; font-weight: 500; }
+.map-go { position: relative; margin-top: 18px; padding: 9px 66px 10px 34px; font: 400 1.5rem/1.2 var(--bn-display); color: #fff6dc; border-color: #ffd97a; background: linear-gradient(135deg, #e0452a, var(--sindoor) 60%, #8e0f12); animation: map-pulse 1.6s ease-in-out infinite; }
+.map-go small { display: block; font: 700 .85rem var(--en); letter-spacing: .12em; text-transform: uppercase; }
+.map-go i { position: absolute; right: 10px; top: 50%; width: 38px; height: 38px; margin-top: -19px; display: grid; place-items: center; border-radius: 50%; background: #fff0b8; color: var(--sindoor); font: 700 1.1rem sans-serif; animation: nudge 1.6s ease-in-out infinite; }
+@keyframes map-pulse { 50% { transform: scale(1.05); box-shadow: 0 0 0 11px rgba(214, 52, 31, .16), 0 8px 22px rgba(0, 0, 0, .35); } }
+@keyframes nudge { 50% { transform: translateX(5px); } }
 .closing { padding-bottom: 50px; }
 .closing > :not(.flora) { position: relative; z-index: 2; }
 .closing .conch { width: 120px; height: 120px; }
@@ -796,10 +815,24 @@ section { --emboss: url("data:image/webp;base64,UklGRpBwAABXRUJQVlA4WAoAAAAQAAAA
     <div><b data-unit="s">০০</b><span>সেকেন্ড · Secs</span></div>
   </div>
   <div class="venue reveal">
-    <h3 data-bind="venue.bn">নিজ বাসভবন</h3>
-    <p class="en" data-bind="venue.en">At the family residence</p>
-    <p class="en" data-bind="venue.address">Banshipur, Magura, Bankura, West Bengal</p>
-    <a class="btn" id="map" href="#" target="_blank" rel="noopener">পথ নির্দেশ · Open Map</a>
+    <a class="map-card" id="map" href="#" target="_blank" rel="noopener">
+      <svg class="map-art" viewBox="0 0 360 176" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path fill="#f6e3b0" d="M0 0H360V176H0Z"/>
+        <path fill="#d5dc94" d="M0 0H96Q84 46 34 58Q14 62 0 54ZM250 176Q262 132 318 126Q346 122 360 112V176ZM120 0H214Q204 34 166 36Q128 34 120 0Z"/>
+        <path d="M292-6C276 30 330 44 366 40" fill="none" stroke="#8cc4cf" stroke-width="15"/><ellipse cx="64" cy="112" rx="21" ry="10" fill="#8cc4cf"/>
+        <g fill="none" stroke="#fffaf0" stroke-linecap="round"><path d="M112 98Q104 50 150 30T170-8M222 118Q262 148 258 186M268 74Q318 78 368 92" stroke-width="7"/><path d="M-10 150C50 140 60 92 112 98S176 148 222 118S240 78 268 74" stroke-width="13"/></g>
+        <path class="map-route" d="M-10 150C50 140 60 92 112 98S176 148 222 118S240 78 268 74" fill="none" stroke="#b71c1c" stroke-width="4.500" stroke-linecap="round" stroke-dasharray="1 10"/>
+        <g transform="translate(30 46) scale(1)"><path d="M0 0V-12" stroke="#7a4a1e" stroke-width="3"/><circle cy="-19" r="10" fill="#4f8f3a"/><circle cx="-3" cy="-22" r="4" fill="#74ad4d"/></g><g transform="translate(54 40) scale(0.8)"><path d="M0 0V-12" stroke="#7a4a1e" stroke-width="3"/><circle cy="-19" r="10" fill="#4f8f3a"/><circle cx="-3" cy="-22" r="4" fill="#74ad4d"/></g><g transform="translate(186 28) scale(0.85)"><path d="M0 0V-12" stroke="#7a4a1e" stroke-width="3"/><circle cy="-19" r="10" fill="#4f8f3a"/><circle cx="-3" cy="-22" r="4" fill="#74ad4d"/></g><g transform="translate(316 152) scale(1)"><path d="M0 0V-12" stroke="#7a4a1e" stroke-width="3"/><circle cy="-19" r="10" fill="#4f8f3a"/><circle cx="-3" cy="-22" r="4" fill="#74ad4d"/></g><g transform="translate(340 142) scale(0.8)"><path d="M0 0V-12" stroke="#7a4a1e" stroke-width="3"/><circle cy="-19" r="10" fill="#4f8f3a"/><circle cx="-3" cy="-22" r="4" fill="#74ad4d"/></g><g transform="translate(150 152) scale(0.9)"><path d="M0 0V-12" stroke="#7a4a1e" stroke-width="3"/><circle cy="-19" r="10" fill="#4f8f3a"/><circle cx="-3" cy="-22" r="4" fill="#74ad4d"/></g><g transform="translate(88 62)"><path d="M-13-12H13V4H-13Z" fill="#c9733f"/><path d="M-18-10Q0-32 18-10Q0-17-18-10Z" fill="#8c3417"/><path d="M-4 4V-6H4V4Z" fill="#57150d"/></g><g transform="translate(196 82)"><path d="M-13-12H13V4H-13Z" fill="#c9733f"/><path d="M-18-10Q0-32 18-10Q0-17-18-10Z" fill="#8c3417"/><path d="M-4 4V-6H4V4Z" fill="#57150d"/></g><g transform="translate(312 114)"><path d="M-13-12H13V4H-13Z" fill="#c9733f"/><path d="M-18-10Q0-32 18-10Q0-17-18-10Z" fill="#8c3417"/><path d="M-4 4V-6H4V4Z" fill="#57150d"/></g>
+        <g transform="translate(268 74)"><circle class="map-ring" r="30" fill="none" stroke="#b71c1c" stroke-width="3"/><circle class="map-ring" r="30" fill="none" stroke="#b71c1c" stroke-width="3"/><ellipse rx="12" ry="4.500" fill="rgba(60,10,0,.35)"/>
+          <g class="map-pin"><path d="M0 0C-8-16-23-26-23-42a23 23 0 0 1 46 0C23-26 8-16 0 0Z" fill="#c81f1f" stroke="#fff6dc" stroke-width="3"/><circle cy="-42" r="9.500" fill="#fff0b8"/><circle cy="-42" r="4" fill="#c81f1f"/></g></g>
+      </svg>
+      <span class="map-text">
+        <strong data-bind="venue.bn">নিজ বাসভবন</strong>
+        <span class="en" data-bind="venue.en">At the family residence</span>
+        <span class="en" data-bind="venue.address">Banshipur, Magura, Bankura, West Bengal</span>
+        <span class="btn map-go">পথ দেখুন<small>Tap for directions</small><i aria-hidden="true">➜</i></span>
+      </span>
+    </a>
   </div>
 </section>
 
